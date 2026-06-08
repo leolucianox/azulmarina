@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Design tokens — extracted from billchien.net (:root vars + screenshots).
+   Only colours + easing live in @theme (they're emitted as utilities). Font
+   families are referenced directly from the next/font CSS vars in the
+   component layer below, so they can't be tree-shaken.
+---------------------------------------------------------------------------- */
+@theme {
+  /* AZUL MARINA — premium real-estate palette: airy off-white blue page,
+     deep navy ink, and a restrained gold accent. Token names kept from the
+     original template for minimal churn. */
+  --color-brand-yellow: #eceff5; /* page background — soft off-white blue */
+  --color-off-yellow: #d6deed; /* card surface — pale blue */
+  --color-goldenrod: #a8854f; /* accent labels / mono — gold */
+  --color-light-grey: #6b7488; /* muted text / meta */
+  --color-dark-grey: #2a3357;
+  --color-off-black: #0c1330; /* deep navy — primary ink */
+  --color-off-white: #f7f9fc; /* lightest blue */
+  --color-link-hover: #a8854f; /* link underline — gold */
+  --color-navy: #0c1330;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* NOTE: next/font injects --font-anton / --font-inter / --font-space-mono onto
+   <body>. We must reference those vars DIRECTLY inside the real `font-family`
+   declaration of each descendant rule below — never through an intermediate
+   :root custom property, because a :root var referencing an (at :root)
+   undefined --font-* becomes invalid-at-computed-value-time and inherits down
+   as empty (which silently drops the webfont). */
+
+/* ----------------------------------------------------------------------------
+   Base
+---------------------------------------------------------------------------- */
+body {
+  background-color: var(--color-brand-yellow);
+  color: var(--color-navy);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* clip (not hidden) so position: sticky keeps working */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-navy);
+  color: var(--color-off-white);
+}
+
+/* ----------------------------------------------------------------------------
+   Typographic primitives — mirror the original Webflow classes
+---------------------------------------------------------------------------- */
+@layer components {
+  .t-display {
+    font-family: var(--font-anton), "Arial Narrow", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 0.82;
+  }
+
+  .t-cn {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Noto Sans SC", var(--font-anton), sans-serif;
+    font-weight: 800;
+    line-height: 0.9;
+  }
+
+  .t-label {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .t-body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+
+  .t-mono {
+    font-family: var(--font-space-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+/* Hide scrollbar on the music gallery track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lenis smooth-scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
